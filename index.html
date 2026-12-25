@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Daily Tasks</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+<h1>My Daily Tasks</h1>
+
+<form id="taskForm">
+<input type="text" id="taskTitle" placeholder="Enter task title" required>
+<input type="date" id="taskDate" required>
+<select id="taskPriority">
+<option>Low</option>
+<option selected>Medium</option>
+<option>High</option>
+</select>
+<button type="submit">Add Task</button>
+</form>
+
+<div class="filters">
+<button onclick="filterTasks('all')">All</button>
+<button onclick="filterTasks('active')">Active</button>
+<button onclick="filterTasks('completed')">Completed</button>
+</div>
+
+<ul id="taskList">
+<li><input type="checkbox" onchange="toggleTask(this)"><span class="title">Complete HTML assignment</span><span class="badge high">High</span><span class="date">2026-12-28</span><button onclick="editTask(this)">Edit</button><button onclick="deleteTask(this)">Delete</button></li>
+<li><input type="checkbox" onchange="toggleTask(this)"><span class="title">Practice CSS styling</span><span class="badge medium">Medium</span><span class="date">2026-12-29</span><button onclick="editTask(this)">Edit</button><button onclick="deleteTask(this)">Delete</button></li>
+<li><input type="checkbox" onchange="toggleTask(this)"><span class="title">Learn Git commands</span><span class="badge high">High</span><span class="date">2026-12-30</span><button onclick="editTask(this)">Edit</button><button onclick="deleteTask(this)">Delete</button></li>
+<li><input type="checkbox" checked onchange="toggleTask(this)"><span class="title completed">Create project folder</span><span class="badge low">Low</span><span class="date">2026-12-26</span><button onclick="editTask(this)">Edit</button><button onclick="deleteTask(this)">Delete</button></li>
+<li><input type="checkbox" onchange="toggleTask(this)"><span class="title">Upload project on GitHub</span><span class="badge medium">Medium</span><span class="date">2027-01-01</span><button onclick="editTask(this)">Edit</button><button onclick="deleteTask(this)">Delete</button></li>
+</ul>
+</div>
+
+<script>
+document.getElementById("taskForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  let title = document.getElementById("taskTitle").value;
+  let date = document.getElementById("taskDate").value;
+  let priority = document.getElementById("taskPriority").value;
+  let li = document.createElement("li");
+  li.innerHTML = '<input type="checkbox" onchange="toggleTask(this)"><span class="title">' + title + '</span><span class="badge ' + priority.toLowerCase() + '">' + priority + '</span><span class="date">' + date + '</span><button onclick="editTask(this)">Edit</button><button onclick="deleteTask(this)">Delete</button>';
+  document.getElementById("taskList").appendChild(li);
+  this.reset();
+});
+function toggleTask(box) {
+  box.parentElement.querySelector(".title").classList.toggle("completed", box.checked);
+}
+function deleteTask(button) { button.parentElement.remove(); }
+function editTask(button) {
+  let title = button.parentElement.querySelector(".title");
+  let newTitle = prompt("Edit task", title.textContent);
+  if (newTitle) title.textContent = newTitle;
+}
+function filterTasks(type) {
+  document.querySelectorAll("#taskList li").forEach(function(li) {
+    let done = li.querySelector("input[type=checkbox]").checked;
+    li.style.display = (type === "all" || (type === "completed" && done) || (type === "active" && !done)) ? "flex" : "none";
+  });
+}
+</script>
+</body>
+</html>
